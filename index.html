@@ -2,537 +2,654 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>HTML & Game Development Study Guide & Quiz</title>
+  <title>StarBVR: Learning HTML and How to Make Games</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="author" content="StarBVR (Star)" />
+  <meta name="description" content="A beginner-friendly 10-chapter textbook on HTML, CSS, JavaScript, Canvas, and game development, designed for 9th grade." />
   <style>
-    :root {
-      --bg: #ffffff;
-      --fg: #111111;
-      --muted: #555;
-      --accent: #1a73e8;
-      --border: #ddd;
-      --heading: #0b3d91;
+    :root{
+      --bg:#ffffff;--fg:#111;--muted:#666;--border:#e6e6e6;--accent:#1a73e8;
+      --accent-bg:rgba(26,115,232,.06);--heading:#0b3d91;--code-bg:#f6f8fa
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f1115;
-        --fg: #f3f4f6;
-        --muted: #a3a3a3;
-        --accent: #8ab4f8;
-        --border: #2a2f3a;
-        --heading: #9cc4ff;
-      }
+    @media (prefers-color-scheme: dark){
+      :root{--bg:#0f1115;--fg:#f3f4f6;--muted:#a3a3a3;--border:#2a2f3a;--accent:#8ab4f8;--accent-bg:rgba(138,180,248,.10);--heading:#9cc4ff;--code-bg:#151922}
     }
-
-    /* Screen layout */
-    html, body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      line-height: 1.55;
-      margin: 0;
-    }
-    .page {
-      max-width: 900px;
-      margin: 32px auto;
-      background: var(--bg);
-      padding: 32px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-    h1, h2, h3 {
-      line-height: 1.25;
-      margin: 0.6em 0 0.3em;
-    }
-    h1 {
-      font-size: 2rem;
-      color: var(--heading);
-      letter-spacing: 0.3px;
-    }
-    h2 {
-      font-size: 1.35rem;
-      color: var(--heading);
-      margin-top: 1.6em;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.25em;
-    }
-    h3 {
-      font-size: 1.1rem;
-      color: var(--fg);
-      margin-top: 1.2em;
-    }
-    p { margin: 0.5em 0 0.9em; color: var(--fg); }
-    .muted { color: var(--muted); }
-
-    ul, ol { margin: 0.4em 0 1.1em 1.1em; }
-    li { margin: 0.25em 0; }
-
-    .toc a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .toc a:hover { text-decoration: underline; }
-
-    .callout {
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: rgba(26,115,232,0.04);
-      margin: 1em 0 1.25em;
-    }
-
-    .checklist label {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin: 8px 0;
-      background: transparent;
-    }
-    .checklist input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      margin-top: 2px;
-      accent-color: var(--accent);
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-    @media (max-width: 800px) {
-      .two-col { grid-template-columns: 1fr; }
-    }
-
-    .table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 12px 0 20px;
-      font-size: 0.98rem;
-    }
-    .table th, .table td {
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      vertical-align: top;
-    }
-    .table th {
-      background: rgba(26,115,232,0.06);
-      color: var(--fg);
-      text-align: left;
-    }
-
-    .quiz .question {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin: 12px 0 16px;
-    }
-    .quiz .options { margin-left: 1.1em; }
-    .quiz .options li { list-style: upper-alpha; }
-
-    .answer-key {
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      background: transparent;
-    }
-
-    .note {
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    /* Print styles */
-    @page {
-      size: A4;
-      margin: 16mm;
-    }
-    @media print {
-      body {
-        background: white;
-      }
-      .page {
-        border: none;
-        margin: 0;
-        max-width: none;
-        padding: 0;
-      }
-      .page-break {
-        break-after: page;
-      }
-      .toc a { color: black; text-decoration: none; }
-      .callout { background: #f7f7f7; border-left-color: #000; }
-      .table th { background: #eee; }
+    html,body{background:var(--bg);color:var(--fg);margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:920px;margin:28px auto;padding:28px;border:1px solid var(--border);border-radius:12px;background:var(--bg)}
+    .cover{display:flex;flex-direction:column;justify-content:center;min-height:85vh;text-align:center}
+    .cover h1{font-size:2.2rem;margin:.2em 0;color:var(--heading)}
+    .subtitle{color:var(--muted);margin:.2em 0 1.2em}
+    .byline{margin-top:.5em;color:var(--muted)}
+    .hr{height:1px;background:var(--border);margin:18px 0}
+    h2{font-size:1.35rem;color:var(--heading);margin:1.6em 0 .6em;border-bottom:1px solid var(--border);padding-bottom:.25em}
+    h3{font-size:1.1rem;margin:1.1em 0 .4em}
+    p{margin:.45em 0 .9em}
+    ul,ol{margin:.2em 0 1em 1.2em}
+    li{margin:.25em 0}
+    .callout{border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--accent-bg);padding:12px 14px;border-radius:8px;margin:1em 0 1.25em}
+    .toc ol{columns:2;gap:26px}
+    @media(max-width:720px){.toc ol{columns:1}}
+    code,kbd{font-family:ui-monospace,SFMono-Regular,Consolas,Monaco,monospace;background:var(--code-bg);padding:.1em .35em;border-radius:6px}
+    pre{background:var(--code-bg);padding:12px;border-radius:10px;overflow:auto;border:1px solid var(--border);margin:.6em 0 1em}
+    pre code{background:transparent;padding:0}
+    .mini{border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0;background:transparent}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    @media(max-width:860px){.grid-2{grid-template-columns:1fr}}
+    .quiz .q{border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0}
+    .answer{border:1px dashed var(--border);border-radius:10px;padding:12px;margin-top:10px}
+    .muted{color:var(--muted)}
+    .page-break{break-after:page}
+    /* Print */
+    @page{size:A4;margin:16mm}
+    @media print{
+      body{background:#fff}
+      .container{border:none;border-radius:0;margin:0;padding:0}
+      .callout{background:#f7f7f7;border-left-color:#000}
+      a{color:#000;text-decoration:none}
+      pre,code{background:#f3f3f3;border-color:#ddd}
+      .page-break{break-after:page}
+      .toc ol{columns:1}
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <header>
-      <h1>HTML & Game Development Study Guide & Quiz</h1>
-      <p class="muted">A printable guide to master HTML/CSS/JavaScript and build browser games. Print to PDF from your browser.</p>
-    </header>
-
-    <section class="callout">
-      <strong>How to export as PDF:</strong>
-      - Press Ctrl+P (Windows) or Cmd+P (Mac) • Destination: “Save as PDF” • Layout: Portrait • Margins: Default • Options: Enable “Background graphics” for best look.
+  <div class="container">
+    <!-- Cover Page -->
+    <section class="cover">
+      <header>
+        <h1>StarBVR: Learning HTML and How to Make Games</h1>
+        <p class="subtitle">A beginner‑friendly guide to HTML, CSS, JavaScript, Canvas, and building browser games. Created for Star, 9th Grade.</p>
+      </header>
+      <div class="hr"></div>
+      <p class="byline">Prepared by StarBVR • Hyderabad, Telangana • Class 9B</p>
+      <div class="callout">
+        <strong>How to export as PDF:</strong>
+        Press Ctrl+P (Windows) / Cmd+P (Mac) → Destination: “Save as PDF” → Margins: Default → Options: enable “Background graphics”.
+      </div>
     </section>
 
+    <div class="page-break"></div>
+
+    <!-- Table of Contents -->
     <section class="toc">
       <h2>Table of contents</h2>
       <ol>
-        <li><a href="#ch1">Chapter 1: HTML basics</a></li>
-        <li><a href="#ch2">Chapter 2: CSS styling</a></li>
-        <li><a href="#ch3">Chapter 3: JavaScript essentials</a></li>
-        <li><a href="#ch4">Chapter 4: Canvas and game loops</a></li>
-        <li><a href="#ch5">Chapter 5: Game mechanics</a></li>
-        <li><a href="#ch6">Chapter 6: Assets, polish, and deployment</a></li>
-        <li><a href="#checklists">Master checklists</a></li>
-        <li><a href="#quiz">MCQ quiz</a></li>
+        <li><a href="#ch1">Chapter 1: What is the web? HTML overview</a></li>
+        <li><a href="#ch2">Chapter 2: HTML structure and semantic tags</a></li>
+        <li><a href="#ch3">Chapter 3: Text, links, images, lists, tables</a></li>
+        <li><a href="#ch4">Chapter 4: Forms and accessibility basics</a></li>
+        <li><a href="#ch5">Chapter 5: CSS essentials and page layout</a></li>
+        <li><a href="#ch6">Chapter 6: JavaScript fundamentals</a></li>
+        <li><a href="#ch7">Chapter 7: DOM, events, and interactivity</a></li>
+        <li><a href="#ch8">Chapter 8: Canvas drawing and animation</a></li>
+        <li><a href="#ch9">Chapter 9: Game loops, collisions, scoring</a></li>
+        <li><a href="#ch10">Chapter 10: Polish, publishing, and GitHub Pages</a></li>
+        <li><a href="#mg1">Mini Game 1: Click the Box</a></li>
+        <li><a href="#mg2">Mini Game 2: Keyboard Mover</a></li>
+        <li><a href="#quiz">Final MCQ quiz</a></li>
         <li><a href="#answers">Answer key</a></li>
       </ol>
     </section>
 
+    <div class="page-break"></div>
+
+    <!-- Chapter 1 -->
     <section id="ch1">
-      <h2>Chapter 1: HTML basics</h2>
-      <p>HTML provides the structure of a web page using nested elements called tags.</p>
-      <h3>Document structure</h3>
-      <ul>
-        <li><strong>Doctype:</strong> <code>&lt;!DOCTYPE html&gt;</code> declares HTML5.</li>
-        <li><strong>Root:</strong> <code>&lt;html lang="en"&gt;</code> wraps the entire page.</li>
-        <li><strong>Head:</strong> Metadata, title, and links (not visible content).</li>
-        <li><strong>Body:</strong> Actual content shown in the browser.</li>
-      </ul>
-      <h3>Core elements</h3>
-      <ul>
-        <li><strong>Headings:</strong> <code>&lt;h1&gt;…&lt;h6&gt;</code> (use one H1 per page).</li>
-        <li><strong>Text:</strong> <code>&lt;p&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>.</li>
-        <li><strong>Links:</strong> <code>&lt;a href="URL"&gt;Text&lt;/a&gt;</code> with <code>target="_blank"</code> for new tab.</li>
-        <li><strong>Images:</strong> <code>&lt;img src="…" alt="…" /&gt;</code> (always include alt).</li>
-        <li><strong>Lists:</strong> <code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code> with <code>&lt;li&gt;</code>.</li>
-        <li><strong>Media:</strong> <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;iframe&gt;</code>.</li>
-      </ul>
-      <h3>Semantic layout</h3>
-      <ul>
-        <li><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>.</li>
-        <li>Improves accessibility and SEO by conveying meaning.</li>
-      </ul>
-      <h3>Forms</h3>
-      <ul>
-        <li><code>&lt;form&gt;</code> with <code>action</code> and <code>method</code>.</li>
-        <li>Inputs: <code>text</code>, <code>email</code>, <code>number</code>, <code>password</code>, <code>checkbox</code>, <code>radio</code>, <code>range</code>, <code>date</code>, <code>file</code>, <code>textarea</code>, <code>select</code>.</li>
-        <li>Labels: <code>&lt;label for="id"&gt;</code> improves usability.</li>
-        <li>Use <code>required</code>, <code>min</code>, <code>max</code>, <code>pattern</code> for validation.</li>
-      </ul>
-      <div class="page-break"></div>
+      <h2>Chapter 1: What is the web? HTML overview</h2>
+      <p>The web is a network of documents connected by links. Browsers read files (HTML, CSS, JavaScript) and render them as pages. HTML provides structure, CSS adds style, and JavaScript brings interactivity.</p>
+      <h3>Your first page</h3>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;StarBVR: Learning HTML and How to Make Games&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello, Star!&lt;/h1&gt;
+    &lt;p&gt;This is my first web page.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <div class="mini">
+        <strong>Mini project:</strong> Make an “About Me” page with a heading, two paragraphs, and one image with clear <code>alt</code> text.
+      </div>
     </section>
 
+    <div class="page-break"></div>
+
+    <!-- Chapter 2 -->
     <section id="ch2">
-      <h2>Chapter 2: CSS styling</h2>
-      <p>CSS styles your HTML—colors, layout, spacing, and responsiveness.</p>
-      <h3>Selectors & cascade</h3>
+      <h2>Chapter 2: HTML structure and semantic tags</h2>
+      <p>Semantic tags describe the meaning of content, improving accessibility and SEO. Think of your page like a book: header, chapters, sections, and a footer.</p>
+      <h3>Common semantic layout</h3>
+      <pre><code>&lt;header&gt;Site title / logo&lt;/header&gt;
+&lt;nav&gt;Links to pages&lt;/nav&gt;
+&lt;main&gt;
+  &lt;section&gt;Topic group&lt;/section&gt;
+  &lt;article&gt;Standalone post&lt;/article&gt;
+  &lt;aside&gt;Related info&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;Copyright &amp; contacts&lt;/footer&gt;</code></pre>
       <ul>
-        <li>Type, class (<code>.btn</code>), id (<code>#hero</code>), attribute, pseudo-classes (<code>:hover</code>).</li>
-        <li>Specificity and source order determine which rule wins.</li>
+        <li><strong>Header:</strong> top branding or page title.</li>
+        <li><strong>Nav:</strong> primary navigation links.</li>
+        <li><strong>Main:</strong> unique content for that page.</li>
+        <li><strong>Section:</strong> thematic grouping under a heading.</li>
+        <li><strong>Article:</strong> independent content like a blog post.</li>
+        <li><strong>Aside:</strong> side notes or related links.</li>
+        <li><strong>Footer:</strong> end notes, legal, contact.</li>
       </ul>
-      <h3>The box model</h3>
-      <ul>
-        <li>Content → Padding → Border → Margin.</li>
-        <li>Use <code>box-sizing: border-box;</code> for predictable sizing.</li>
-      </ul>
-      <h3>Typography & color</h3>
-      <ul>
-        <li>Fonts, sizes (<code>rem</code>), line-height, contrast, accessible sizes.</li>
-        <li>Use variables and consistent scale.</li>
-      </ul>
-      <h3>Layout systems</h3>
-      <ul>
-        <li><strong>Flexbox:</strong> 1D alignment, nav bars, cards.</li>
-        <li><strong>Grid:</strong> 2D layouts, dashboards, galleries.</li>
-      </ul>
-      <h3>Responsive design</h3>
-      <ul>
-        <li>Fluid widths, media queries, mobile-first.</li>
-        <li>Test across devices and orientations.</li>
-      </ul>
-      <h3>Transitions & animation</h3>
-      <ul>
-        <li><code>transition</code> for hover/focus; <code>@keyframes</code> for motion.</li>
-        <li>Prefer subtle animations; respect reduced motion users.</li>
-      </ul>
-      <div class="page-break"></div>
+      <div class="mini">
+        <strong>Mini project:</strong> Build a “School Club” homepage with header, nav, main, two sections, aside, and footer.
+      </div>
     </section>
 
+    <div class="page-break"></div>
+
+    <!-- Chapter 3 -->
     <section id="ch3">
-      <h2>Chapter 3: JavaScript essentials</h2>
-      <p>JavaScript makes pages interactive and powers browser games.</p>
-      <h3>Core language</h3>
-      <ul>
-        <li>Variables (<code>let</code>, <code>const</code>), data types, operators.</li>
-        <li>Control flow: <code>if</code>/<code>else</code>, <code>switch</code>.</li>
-        <li>Loops: <code>for</code>, <code>while</code>, array methods.</li>
-        <li>Functions, scope, arrow functions, objects.</li>
-      </ul>
-      <h3>DOM & events</h3>
-      <ul>
-        <li>Selecting: <code>querySelector</code>, <code>getElementById</code>.</li>
-        <li>Updating: <code>textContent</code>, <code>classList</code>, styles.</li>
-        <li>Events: <code>addEventListener</code> for clicks, keys, mouse, touch.</li>
-        <li>Timers: <code>setTimeout</code>, <code>setInterval</code>.</li>
-      </ul>
-      <h3>Data & storage</h3>
-      <ul>
-        <li>JSON, <code>localStorage</code> for saving settings or scores.</li>
-      </ul>
-      <div class="page-break"></div>
+      <h2>Chapter 3: Text, links, images, lists, tables</h2>
+      <h3>Text and links</h3>
+      <pre><code>&lt;h1&gt;Main Title&lt;/h1&gt;
+&lt;p&gt;A paragraph with &lt;strong&gt;bold&lt;/strong&gt; and &lt;em&gt;emphasis&lt;/em&gt;.&lt;/p&gt;
+&lt;a href="https://developer.mozilla.org/" target="_blank"&gt;MDN Web Docs&lt;/a&gt;</code></pre>
+      <h3>Images</h3>
+      <pre><code>&lt;img src="banner.jpg" alt="StarBVR blue banner" width="640" height="180"&gt;</code></pre>
+      <h3>Lists and tables</h3>
+      <pre><code>&lt;ul&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;li&gt;JS&lt;/li&gt;&lt;/ul&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Subject&lt;/th&gt;&lt;th&gt;Marks&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Math&lt;/td&gt;&lt;td&gt;95&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+      <div class="mini">
+        <strong>Mini project:</strong> Create a “Timetable” page with a styled table (use <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;th&gt;</code>).
+      </div>
     </section>
 
+    <div class="page-break"></div>
+
+    <!-- Chapter 4 -->
     <section id="ch4">
-      <h2>Chapter 4: Canvas and game loops</h2>
-      <p>Canvas provides a pixel-based drawing surface controlled with JavaScript.</p>
-      <h3>Getting started</h3>
+      <h2>Chapter 4: Forms and accessibility basics</h2>
+      <p>Forms collect user input. Labels, types, and attributes like <code>required</code> improve usability and accessibility.</p>
+      <pre><code>&lt;form action="#" method="post"&gt;
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input id="name" name="name" type="text" required&gt;
+
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+
+  &lt;label for="genre"&gt;Favorite game genre&lt;/label&gt;
+  &lt;select id="genre" name="genre"&gt;
+    &lt;option&gt;Platformer&lt;/option&gt;
+    &lt;option&gt;Puzzle&lt;/option&gt;
+    &lt;option&gt;Racing&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
       <ul>
-        <li>Create a canvas: <code>&lt;canvas width="800" height="600"&gt;&lt;/canvas&gt;</code></li>
-        <li>Get context: <code>const ctx = canvas.getContext('2d')</code></li>
+        <li>Pair inputs with <code>&lt;label for="id"&gt;</code>.</li>
+        <li>Use input types (<code>email</code>, <code>number</code>) for built‑in validation.</li>
+        <li>Maintain logical heading order; ensure keyboard navigation works.</li>
       </ul>
-      <h3>Drawing basics</h3>
-      <ul>
-        <li>Rectangles: <code>fillRect</code>, <code>strokeRect</code>.</li>
-        <li>Paths: <code>beginPath</code>, <code>moveTo</code>, <code>lineTo</code>, <code>arc</code>, <code>fill</code>, <code>stroke</code>.</li>
-        <li>Images & text: <code>drawImage</code>, <code>fillText</code>.</li>
-      </ul>
-      <h3>Animation loop</h3>
-      <ul>
-        <li>Clear → Update state → Draw → <code>requestAnimationFrame(loop)</code>.</li>
-        <li>Use delta time for consistent movement.</li>
-      </ul>
-      <h3>Input</h3>
-      <ul>
-        <li>Keyboard: track pressed keys in event handlers.</li>
-        <li>Mouse/touch: positions, clicks, taps, swipes.</li>
-      </ul>
-      <div class="page-break"></div>
+      <div class="mini">
+        <strong>Mini project:</strong> Make a “Feedback” form with name, email, rating (1–5), and comments.
+      </div>
     </section>
 
+    <div class="page-break"></div>
+
+    <!-- Chapter 5 -->
     <section id="ch5">
-      <h2>Chapter 5: Game mechanics</h2>
-      <div class="two-col">
-        <div>
-          <h3>Movement & physics</h3>
-          <ul>
-            <li>Position, velocity, acceleration.</li>
-            <li>Gravity, friction, jump arcs for platformers.</li>
-          </ul>
-          <h3>Collisions</h3>
-          <ul>
-            <li>AABB (rectangle) overlap checks.</li>
-            <li>Circle-circle distance checks.</li>
-            <li>Tilemap collisions for grid-based games.</li>
-          </ul>
-          <h3>State & UI</h3>
-          <ul>
-            <li>States: menu, playing, paused, game over.</li>
-            <li>HUD: health, score, timer, level.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Content & feedback</h3>
-          <ul>
-            <li>Levels, waves, enemy patterns, collectibles.</li>
-            <li>Juice: effects, screenshake, sound, polish.</li>
-          </ul>
-          <h3>Data & saving</h3>
-          <ul>
-            <li>Save scores and settings in <code>localStorage</code>.</li>
-            <li>Config files (JSON) for levels and balancing.</li>
-          </ul>
-          <h3>Testing & performance</h3>
-          <ul>
-            <li>Hitboxes vs visuals; debug overlays.</li>
-            <li>Draw calls, object pooling, sprite atlases.</li>
-          </ul>
-        </div>
+      <h2>Chapter 5: CSS essentials and page layout</h2>
+      <p>CSS controls colors, spacing, and layout. Learn the box model, Flexbox, and Grid to design responsive pages.</p>
+      <h3>Linking CSS and basic rules</h3>
+      <pre><code>&lt;!-- In &lt;head&gt; --&gt;
+&lt;link rel="stylesheet" href="styles.css"&gt;
+
+/* styles.css */
+*{box-sizing:border-box}
+body{font-family:Arial, sans-serif;margin:0}
+.container{max-width:900px;margin:0 auto;padding:16px}
+h1{color:#0b3d91}</code></pre>
+      <h3>Flexbox layout</h3>
+      <pre><code>.row{display:flex;gap:12px;flex-wrap:wrap}
+.card{flex:1 1 260px;padding:12px;border:1px solid #ddd;border-radius:8px}</code></pre>
+      <h3>Grid layout</h3>
+      <pre><code>.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}</code></pre>
+      <div class="mini">
+        <strong>Mini project:</strong> Make a “Portfolio” page with a responsive grid of project cards and hover effects.
       </div>
-      <div class="page-break"></div>
     </section>
 
+    <div class="page-break"></div>
+
+    <!-- Chapter 6 -->
     <section id="ch6">
-      <h2>Chapter 6: Assets, polish, and deployment</h2>
-      <h3>Assets</h3>
-      <ul>
-        <li>Sprites (PNG), sprite sheets, tilemaps (JSON/TMX).</li>
-        <li>Audio formats: WAV (effects), OGG/MP3 (music).</li>
-        <li>Attribution and licenses for third-party assets.</li>
-      </ul>
-      <h3>Polish</h3>
-      <ul>
-        <li>Menus, settings (volume, controls), accessibility (color contrast, reduced motion).</li>
-        <li>Tutorial prompts and onboarding.</li>
-      </ul>
-      <h3>Share your game</h3>
-      <ul>
-        <li>Host with GitHub Pages; include a README with controls and screenshots.</li>
-        <li>Collect feedback; iterate with small, focused updates.</li>
-      </ul>
+      <h2>Chapter 6: JavaScript fundamentals</h2>
+      <p>JavaScript adds behavior. Start with variables, functions, conditionals, loops, and arrays.</p>
+      <pre><code>// Variables and types
+let score = 0;
+const playerName = "Star";
+let alive = true;
+
+// Functions
+function add(a, b){ return a + b; }
+
+// Conditionals and loops
+if(score &gt;= 10){ console.log("Level up!"); }
+for(let i=0;i&lt;3;i++){ console.log(i); }
+
+// Arrays and objects
+const highscores = [10, 20, 35];
+const player = { x:50, y:80, w:20, h:20 };</code></pre>
+      <div class="mini">
+        <strong>Mini project:</strong> Prompt for your name and update the page title to “Welcome, &lt;name&gt;!”.
+      </div>
     </section>
 
-    <section id="checklists">
-      <h2>Master checklists</h2>
+    <div class="page-break"></div>
 
-      <h3>HTML essentials</h3>
-      <div class="checklist">
-        <label><input type="checkbox" /> Understand HTML document structure and semantic tags</label>
-        <label><input type="checkbox" /> Use headings, paragraphs, links, images, and lists correctly</label>
-        <label><input type="checkbox" /> Build accessible forms with labels and validation attributes</label>
-        <label><input type="checkbox" /> Organize pages with header, nav, main, section, article, footer</label>
-      </div>
+    <!-- Chapter 7 -->
+    <section id="ch7">
+      <h2>Chapter 7: DOM, events, and interactivity</h2>
+      <p>The DOM is the page’s structure in memory. Select elements, change them, and respond to events.</p>
+      <pre><code>&lt;h1 id="title"&gt;Click the button&lt;/h1&gt;
+&lt;button id="btn"&gt;Change Title&lt;/button&gt;
 
-      <h3>CSS essentials</h3>
-      <div class="checklist">
-        <label><input type="checkbox" /> Apply selectors and manage specificity</label>
-        <label><input type="checkbox" /> Master the box model and spacing</label>
-        <label><input type="checkbox" /> Build layouts with Flexbox and Grid</label>
-        <label><input type="checkbox" /> Create responsive designs with media queries</label>
-        <label><input type="checkbox" /> Add transitions and keyframe animations</label>
+&lt;script&gt;
+const title = document.getElementById("title");
+document.getElementById("btn").addEventListener("click", () =&gt; {
+  title.textContent = "You clicked it!";
+});
+&lt;/script&gt;</code></pre>
+      <div class="mini">
+        <strong>Mini project:</strong> Make a “Counter” with + and – buttons and a Reset. Use <code>textContent</code>.
       </div>
-
-      <h3>JavaScript essentials</h3>
-      <div class="checklist">
-        <label><input type="checkbox" /> Variables, functions, conditionals, and loops</label>
-        <label><input type="checkbox" /> DOM selection and manipulation</label>
-        <label><input type="checkbox" /> Event handling and timers</label>
-        <label><input type="checkbox" /> Store simple data with localStorage</label>
-      </div>
-
-      <h3>Game development essentials</h3>
-      <div class="checklist">
-        <label><input type="checkbox" /> Draw and animate on canvas</label>
-        <label><input type="checkbox" /> Implement a clean game loop</label>
-        <label><input type="checkbox" /> Handle keyboard and mouse input</label>
-        <label><input type="checkbox" /> Detect collisions and manage game states</label>
-        <label><input type="checkbox" /> Add score, HUD, sound, and polish</label>
-      </div>
-      <div class="page-break"></div>
     </section>
 
+    <div class="page-break"></div>
+
+    <!-- Chapter 8 -->
+    <section id="ch8">
+      <h2>Chapter 8: Canvas drawing and animation</h2>
+      <p>Canvas is a 2D drawing surface. Draw shapes, images, and text; animate with a loop.</p>
+      <pre><code>&lt;canvas id="game" width="600" height="400"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+// Draw a red square
+ctx.fillStyle = "red";
+ctx.fillRect(20, 20, 50, 50);
+
+// Simple animation
+let x = 0;
+function loop(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = "dodgerblue";
+  ctx.fillRect(x, 180, 60, 40);
+  x = (x + 2) % canvas.width;
+  requestAnimationFrame(loop);
+}
+loop();
+&lt;/script&gt;</code></pre>
+      <div class="mini">
+        <strong>Mini project:</strong> Draw a ball and animate it bouncing off left/right walls with velocity inversion.
+      </div>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- Chapter 9 -->
+    <section id="ch9">
+      <h2>Chapter 9: Game loops, collisions, scoring</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Game loop pattern</h3>
+          <pre><code>function update(dt){ /* move objects, check rules */ }
+function draw(){ /* render scene */ }
+let last = 0;
+function loop(ts){
+  const dt = (ts - last) / 1000; // seconds
+  last = ts;
+  update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);</code></pre>
+          <h3>Keyboard input</h3>
+          <pre><code>const keys = {};
+addEventListener("keydown", e =&gt; keys[e.key] = true);
+addEventListener("keyup", e =&gt; keys[e.key] = false);</code></pre>
+        </div>
+        <div>
+          <h3>AABB rectangle collision</h3>
+          <pre><code>function collide(a,b){
+  return a.x &lt; b.x + b.w &amp;&amp;
+         a.x + a.w &gt; b.x &amp;&amp;
+         a.y &lt; b.y + b.h &amp;&amp;
+         a.y + a.h &gt; b.y;
+}</code></pre>
+          <h3>Scoring</h3>
+          <pre><code>let score = 0;
+function collectCoin(){ score += 10; }</code></pre>
+        </div>
+      </div>
+      <div class="mini">
+        <strong>Mini project:</strong> Build “Dodge the Blocks”: move a player box with arrow keys, avoid falling blocks, +1 score per second.
+      </div>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- Chapter 10 -->
+    <section id="ch10">
+      <h2>Chapter 10: Polish, publishing, and GitHub Pages</h2>
+      <h3>Polish and feedback</h3>
+      <ul>
+        <li>Add a start menu and a game over screen.</li>
+        <li>HUD: score, lives, level; pause and reset buttons.</li>
+        <li>Sound effects and subtle animations for feedback.</li>
+      </ul>
+      <h3>Publish on GitHub Pages</h3>
+      <ol>
+        <li>Create a repository (add <code>index.html</code>, images, sounds).</li>
+        <li>Commit and push to <strong>main</strong>.</li>
+        <li>Settings → Pages → Source: Deploy from branch → Branch: <strong>main</strong> / <strong>root</strong>.</li>
+        <li>Open the URL shown and share your game.</li>
+      </ol>
+      <div class="mini">
+        <strong>Mini project:</strong> Publish “Dodge the Blocks” and write a README with controls, screenshot, and credits.
+      </div>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- Mini Game 1 -->
+    <section id="mg1">
+      <h2>Mini Game 1: Click the Box</h2>
+      <p>Click the moving box to score points in 30 seconds. This teaches drawing, hit tests, randomness, and a timer.</p>
+      <pre><code>&lt;canvas id="clicker" width="520" height="320"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+(() =&gt; {
+  const c = document.getElementById("clicker");
+  const ctx = c.getContext("2d");
+  let box = { x: 60, y: 60, w: 60, h: 60 };
+  let score = 0, time = 30, last = 0;
+
+  function rand(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+  function moveBox(){
+    box.x = rand(0, c.width - box.w);
+    box.y = rand(0, c.height - box.h);
+  }
+
+  c.addEventListener("click", (e) =&gt; {
+    const rect = c.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    if(mx &gt;= box.x &amp;&amp; mx &lt;= box.x+box.w &amp;&amp; my &gt;= box.y &amp;&amp; my &lt;= box.y+box.h){
+      score += 1; moveBox();
+    }
+  });
+
+  function update(dt){
+    // countdown
+    last += dt;
+    if(last &gt;= 1){ last = 0; time = Math.max(0, time-1); }
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.fillStyle = "dodgerblue";
+    ctx.fillRect(box.x, box.y, box.w, box.h);
+    ctx.fillStyle = "#111";
+    ctx.font = "16px sans-serif";
+    ctx.fillText("Score: " + score, 12, 20);
+    ctx.fillText("Time: " + time, 440, 20);
+    if(time === 0){
+      ctx.fillStyle = "rgba(0,0,0,.6)";
+      ctx.fillRect(0,0,c.width,c.height);
+      ctx.fillStyle = "#fff";
+      ctx.font = "20px sans-serif";
+      ctx.fillText("Time up! Final Score: " + score, 150, 160);
+    }
+  }
+
+  let prev = performance.now();
+  function loop(ts){
+    const dt = (ts - prev) / 1000; prev = ts;
+    if(time &gt; 0){ update(dt); }
+    draw();
+    requestAnimationFrame(loop);
+  }
+  moveBox(); requestAnimationFrame(loop);
+})();
+&lt;/script&gt;</code></pre>
+      <div class="mini">
+        <strong>Challenge:</strong> Add a “Start” button, 3 difficulty levels (box size/speed), and high score with <code>localStorage</code>.
+      </div>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- Mini Game 2 -->
+    <section id="mg2">
+      <h2>Mini Game 2: Keyboard Mover</h2>
+      <p>Use arrow keys to collect coins and avoid walls. Learn movement, collisions, and level data.</p>
+      <pre><code>&lt;canvas id="mover" width="520" height="320"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+(() =&gt; {
+  const c = document.getElementById("mover");
+  const ctx = c.getContext("2d");
+  const keys = {};
+  addEventListener("keydown", e =&gt; keys[e.key] = true);
+  addEventListener("keyup", e =&gt; keys[e.key] = false);
+
+  const player = { x: 40, y: 40, w: 20, h: 20, vx: 0, vy: 0, speed: 120 };
+  const walls = [
+    {x:120,y:40,w:12,h:240},{x:240,y:0,w:12,h:200},{x:360,y:120,w:12,h:200}
+  ];
+  const coin = { x: 420, y: 260, r: 8 };
+  let score = 0;
+
+  function aabb(a,b){
+    return a.x &lt; b.x + b.w &amp;&amp; a.x + a.w &gt; b.x &amp;&amp; a.y &lt; b.y + b.h &amp;&amp; a.y + a.h &gt; b.y;
+  }
+  function circleHit(px,py,cx,cy,r){
+    const dx = px - cx, dy = py - cy;
+    return (dx*dx + dy*dy) &lt;= r*r;
+  }
+
+  function update(dt){
+    player.vx = (keys["ArrowRight"]?1:0) - (keys["ArrowLeft"]?1:0);
+    player.vy = (keys["ArrowDown"]?1:0) - (keys["ArrowUp"]?1:0);
+    const len = Math.hypot(player.vx, player.vy) || 1;
+    player.x += (player.vx/len) * player.speed * dt;
+    player.y += (player.vy/len) * player.speed * dt;
+
+    // collide with walls
+    for(const w of walls){
+      if(aabb(player,w)){
+        // simple push-out
+        if(player.vx &gt; 0) player.x = w.x - player.w;
+        if(player.vx &lt; 0) player.x = w.x + w.w;
+        if(player.vy &gt; 0) player.y = w.y - player.h;
+        if(player.vy &lt; 0) player.y = w.y + w.h;
+      }
+    }
+
+    // collect coin
+    if(circleHit(player.x+player.w/2, player.y+player.h/2, coin.x, coin.y, coin.r+10)){
+      score += 10;
+      coin.x = 40 + Math.random()*(c.width-80);
+      coin.y = 40 + Math.random()*(c.height-80);
+    }
+
+    // keep inside canvas
+    player.x = Math.max(0, Math.min(c.width - player.w, player.x));
+    player.y = Math.max(0, Math.min(c.height - player.h, player.y));
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    // walls
+    ctx.fillStyle = "#333";
+    for(const w of walls){ ctx.fillRect(w.x,w.y,w.w,w.h); }
+    // coin
+    ctx.fillStyle = "gold";
+    ctx.beginPath(); ctx.arc(coin.x,coin.y,coin.r,0,Math.PI*2); ctx.fill();
+    // player
+    ctx.fillStyle = "crimson";
+    ctx.fillRect(player.x,player.y,player.w,player.h);
+    // HUD
+    ctx.fillStyle = "#111";
+    ctx.font = "16px sans-serif";
+    ctx.fillText("Score: " + score, 12, 20);
+  }
+
+  let last = performance.now();
+  function loop(ts){
+    const dt = (ts - last) / 1000; last = ts;
+    update(dt); draw(); requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+&lt;/script&gt;</code></pre>
+      <div class="mini">
+        <strong>Challenge:</strong> Add hazards that reduce score, a timer, and a win screen when score ≥ 50.
+      </div>
+    </section>
+
+    <div class="page-break"></div>
+
+    <!-- Final Quiz -->
     <section id="quiz" class="quiz">
-      <h2>MCQ quiz</h2>
-      <p class="note">Circle or tick the correct option. One correct answer per question.</p>
+      <h2>Final MCQ quiz</h2>
+      <p class="muted">Choose one correct answer for each question.</p>
 
-      <div class="question">
-        <strong>1) Which tag best represents standalone content (e.g., a blog post) in HTML?</strong>
-        <ol class="options">
+      <div class="q">
+        <strong>1) Which tag is best for the page’s main content area?</strong>
+        <ol>
           <li>&lt;section&gt;</li>
-          <li>&lt;div&gt;</li>
+          <li>&lt;main&gt;</li>
           <li>&lt;article&gt;</li>
-          <li>&lt;main&gt;</li>
+          <li>&lt;div&gt;</li>
         </ol>
       </div>
 
-      <div class="question">
-        <strong>2) Which CSS rule ensures padding and border are included in an element’s width?</strong>
-        <ol class="options">
-          <li>display: inline-block;</li>
-          <li>box-sizing: border-box;</li>
-          <li>overflow: hidden;</li>
-          <li>object-fit: cover;</li>
+      <div class="q">
+        <strong>2) What does the <code>alt</code> attribute on images do?</strong>
+        <ol>
+          <li>Makes the image bigger</li>
+          <li>Adds a caption</li>
+          <li>Provides text if the image can’t be seen</li>
+          <li>Adds a border</li>
         </ol>
       </div>
 
-      <div class="question">
-        <strong>3) What does <code>addEventListener('click', handler)</code> do?</strong>
-        <ol class="options">
-          <li>Creates a new DOM element</li>
-          <li>Waits for a click and then runs a function</li>
-          <li>Immediately runs a function once</li>
-          <li>Adds inline styles to an element</li>
+      <div class="q">
+        <strong>3) Which CSS layout is best for a row of cards that wrap?</strong>
+        <ol>
+          <li>Float</li>
+          <li>Flexbox</li>
+          <li>Table</li>
+          <li>Inline</li>
         </ol>
       </div>
 
-      <div class="question">
-        <strong>4) In a canvas game loop, which order is most appropriate?</strong>
-        <ol class="options">
-          <li>Draw → Update → Clear → requestAnimationFrame</li>
-          <li>Update → Draw → Clear → requestAnimationFrame</li>
+      <div class="q">
+        <strong>4) Which method requests the next animation frame?</strong>
+        <ol>
+          <li>setInterval()</li>
+          <li>requestAnimationFrame()</li>
+          <li>drawLoop()</li>
+          <li>nextFrame()</li>
+        </ol>
+      </div>
+
+      <div class="q">
+        <strong>5) What does this collision check detect?</strong>
+        <pre><code>a.x &lt; b.x + b.w &amp;&amp;
+a.x + a.w &gt; b.x &amp;&amp;
+a.y &lt; b.y + b.h &amp;&amp;
+a.y + a.h &gt; b.y</code></pre>
+        <ol>
+          <li>Circle–circle collision</li>
+          <li>Point hit test</li>
+          <li>Axis-aligned rectangle overlap</li>
+          <li>Pixel-perfect collision</li>
+        </ol>
+      </div>
+
+      <div class="q">
+        <strong>6) Which element creates a 2D drawing surface?</strong>
+        <ol>
+          <li>&lt;svg&gt;</li>
+          <li>&lt;img&gt;</li>
+          <li>&lt;canvas&gt;</li>
+          <li>&lt;video&gt;</li>
+        </ol>
+      </div>
+
+      <div class="q">
+        <strong>7) Which code changes text after a button click?</strong>
+        <pre><code>btn.addEventListener("click", () =&gt; {
+  title.textContent = "Clicked!";
+});</code></pre>
+        <ol>
+          <li>DOM selection</li>
+          <li>Event handling</li>
+          <li>Variable assignment</li>
+          <li>Looping</li>
+        </ol>
+      </div>
+
+      <div class="q">
+        <strong>8) Which is best practice for responsive design?</strong>
+        <ol>
+          <li>Fixed pixel widths</li>
+          <li>Mobile‑first with media queries</li>
+          <li>Use only tables</li>
+          <li>Disable zoom</li>
+        </ol>
+      </div>
+
+      <div class="q">
+        <strong>9) In a game loop, which order is best?</strong>
+        <ol>
+          <li>Draw → Update → requestAnimationFrame</li>
+          <li>Update → requestAnimationFrame → Draw</li>
           <li>Clear → Update → Draw → requestAnimationFrame</li>
-          <li>Update → requestAnimationFrame → Draw → Clear</li>
+          <li>requestAnimationFrame → Draw → Update</li>
         </ol>
       </div>
 
-      <div class="question">
-        <strong>5) Which collision method suits axis-aligned rectangles?</strong>
-        <ol class="options">
-          <li>Ray casting</li>
-          <li>AABB overlap checks</li>
-          <li>SAT (Separating Axis Theorem) with rotation</li>
-          <li>Circle radius comparison</li>
+      <div class="q">
+        <strong>10) Where do you enable GitHub Pages?</strong>
+        <ol>
+          <li>Issues tab</li>
+          <li>Code tab</li>
+          <li>Settings → Pages</li>
+          <li>Pull requests tab</li>
         </ol>
       </div>
-
-      <div class="question">
-        <strong>6) What’s the main benefit of <code>requestAnimationFrame</code> over <code>setInterval</code> for games?</strong>
-        <ol class="options">
-          <li>It runs faster than the CPU</li>
-          <li>It syncs with the display’s refresh rate</li>
-          <li>It draws 120 FPS always</li>
-          <li>It prevents memory leaks automatically</li>
-        </ol>
-      </div>
-
-      <div class="question">
-        <strong>7) Which element is most appropriate for the page’s primary content?</strong>
-        <ol class="options">
-          <li>&lt;main&gt;</li>
-          <li>&lt;header&gt;</li>
-          <li>&lt;aside&gt;</li>
-          <li>&lt;footer&gt;</li>
-        </ol>
-      </div>
-
-      <div class="question">
-        <strong>8) In responsive design, “mobile-first” typically means:</strong>
-        <ol class="options">
-          <li>Use only pixels for sizes</li>
-          <li>Design desktop, then shrink</li>
-          <li>Start with small screens and add larger breakpoints</li>
-          <li>Disable media queries</li>
-        </ol>
-      </div>
-
-      <div class="question">
-        <strong>9) Which is the correct order to detect a circle-circle collision?</strong>
-        <ol class="options">
-          <li>Compare perimeters</li>
-          <li>Compare distances between centers to sum of radii</li>
-          <li>Check bounding boxes only</li>
-          <li>Use triangle inequality</li>
-        </ol>
-      </div>
-
-      <div class="question">
-        <strong>10) What should a HUD typically include?</strong>
-        <ol class="options">
-          <li>Browser console logs</li>
-          <li>Game score, health, and timer</li>
-          <li>HTML comments</li>
-          <li>All of the above</li>
-        </ol>
-      </div>
-      <div class="page-break"></div>
     </section>
+
+    <div class="page-break"></div>
 
     <section id="answers">
       <h2>Answer key</h2>
-      <div class="answer-key">
-        <p><strong>1)</strong> &lt;article&gt; • <strong>2)</strong> box-sizing: border-box; • <strong>3)</strong> Waits for a click and then runs a function • <strong>4)</strong> Clear → Update → Draw → requestAnimationFrame • <strong>5)</strong> AABB overlap checks • <strong>6)</strong> It syncs with the display’s refresh rate • <strong>7)</strong> &lt;main&gt; • <strong>8)</strong> Start with small screens and add larger breakpoints • <strong>9)</strong> Compare distances between centers to sum of radii • <strong>10)</strong> Game score, health, and timer</p>
+      <div class="answer">
+        <p><strong>1)</strong> &lt;main&gt; • <strong>2)</strong> Provides text if the image can’t be seen • <strong>3)</strong> Flexbox • <strong>4)</strong> requestAnimationFrame() • <strong>5)</strong> Axis-aligned rectangle overlap • <strong>6)</strong> &lt;canvas&gt; • <strong>7)</strong> Event handling • <strong>8)</strong> Mobile‑first with media queries • <strong>9)</strong> Clear → Update → Draw → requestAnimationFrame • <strong>10)</strong> Settings → Pages</p>
       </div>
-      <p class="note">Tip: When printing, ensure “Background graphics” is enabled for best visual quality.</p>
+      <p class="muted">Tip: Add your name on the cover before printing. Enable “Background graphics” in the print dialog.</p>
     </section>
+
   </div>
 </body>
 </html>
-```
+
