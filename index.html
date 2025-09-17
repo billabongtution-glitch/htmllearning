@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>HTML & Game Development Study Guide & Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #111111;
+      --muted: #555;
+      --accent: #1a73e8;
+      --border: #ddd;
+      --heading: #0b3d91;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --fg: #f3f4f6;
+        --muted: #a3a3a3;
+        --accent: #8ab4f8;
+        --border: #2a2f3a;
+        --heading: #9cc4ff;
+      }
+    }
+
+    /* Screen layout */
+    html, body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .page {
+      max-width: 900px;
+      margin: 32px auto;
+      background: var(--bg);
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    h1, h2, h3 {
+      line-height: 1.25;
+      margin: 0.6em 0 0.3em;
+    }
+    h1 {
+      font-size: 2rem;
+      color: var(--heading);
+      letter-spacing: 0.3px;
+    }
+    h2 {
+      font-size: 1.35rem;
+      color: var(--heading);
+      margin-top: 1.6em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.25em;
+    }
+    h3 {
+      font-size: 1.1rem;
+      color: var(--fg);
+      margin-top: 1.2em;
+    }
+    p { margin: 0.5em 0 0.9em; color: var(--fg); }
+    .muted { color: var(--muted); }
+
+    ul, ol { margin: 0.4em 0 1.1em 1.1em; }
+    li { margin: 0.25em 0; }
+
+    .toc a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .toc a:hover { text-decoration: underline; }
+
+    .callout {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(26,115,232,0.04);
+      margin: 1em 0 1.25em;
+    }
+
+    .checklist label {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 8px 0;
+      background: transparent;
+    }
+    .checklist input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 800px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      font-size: 0.98rem;
+    }
+    .table th, .table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+    .table th {
+      background: rgba(26,115,232,0.06);
+      color: var(--fg);
+      text-align: left;
+    }
+
+    .quiz .question {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0 16px;
+    }
+    .quiz .options { margin-left: 1.1em; }
+    .quiz .options li { list-style: upper-alpha; }
+
+    .answer-key {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: transparent;
+    }
+
+    .note {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Print styles */
+    @page {
+      size: A4;
+      margin: 16mm;
+    }
+    @media print {
+      body {
+        background: white;
+      }
+      .page {
+        border: none;
+        margin: 0;
+        max-width: none;
+        padding: 0;
+      }
+      .page-break {
+        break-after: page;
+      }
+      .toc a { color: black; text-decoration: none; }
+      .callout { background: #f7f7f7; border-left-color: #000; }
+      .table th { background: #eee; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>HTML & Game Development Study Guide & Quiz</h1>
+      <p class="muted">A printable guide to master HTML/CSS/JavaScript and build browser games. Print to PDF from your browser.</p>
+    </header>
+
+    <section class="callout">
+      <strong>How to export as PDF:</strong>
+      - Press Ctrl+P (Windows) or Cmd+P (Mac) • Destination: “Save as PDF” • Layout: Portrait • Margins: Default • Options: Enable “Background graphics” for best look.
+    </section>
+
+    <section class="toc">
+      <h2>Table of contents</h2>
+      <ol>
+        <li><a href="#ch1">Chapter 1: HTML basics</a></li>
+        <li><a href="#ch2">Chapter 2: CSS styling</a></li>
+        <li><a href="#ch3">Chapter 3: JavaScript essentials</a></li>
+        <li><a href="#ch4">Chapter 4: Canvas and game loops</a></li>
+        <li><a href="#ch5">Chapter 5: Game mechanics</a></li>
+        <li><a href="#ch6">Chapter 6: Assets, polish, and deployment</a></li>
+        <li><a href="#checklists">Master checklists</a></li>
+        <li><a href="#quiz">MCQ quiz</a></li>
+        <li><a href="#answers">Answer key</a></li>
+      </ol>
+    </section>
+
+    <section id="ch1">
+      <h2>Chapter 1: HTML basics</h2>
+      <p>HTML provides the structure of a web page using nested elements called tags.</p>
+      <h3>Document structure</h3>
+      <ul>
+        <li><strong>Doctype:</strong> <code>&lt;!DOCTYPE html&gt;</code> declares HTML5.</li>
+        <li><strong>Root:</strong> <code>&lt;html lang="en"&gt;</code> wraps the entire page.</li>
+        <li><strong>Head:</strong> Metadata, title, and links (not visible content).</li>
+        <li><strong>Body:</strong> Actual content shown in the browser.</li>
+      </ul>
+      <h3>Core elements</h3>
+      <ul>
+        <li><strong>Headings:</strong> <code>&lt;h1&gt;…&lt;h6&gt;</code> (use one H1 per page).</li>
+        <li><strong>Text:</strong> <code>&lt;p&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>.</li>
+        <li><strong>Links:</strong> <code>&lt;a href="URL"&gt;Text&lt;/a&gt;</code> with <code>target="_blank"</code> for new tab.</li>
+        <li><strong>Images:</strong> <code>&lt;img src="…" alt="…" /&gt;</code> (always include alt).</li>
+        <li><strong>Lists:</strong> <code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code> with <code>&lt;li&gt;</code>.</li>
+        <li><strong>Media:</strong> <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;iframe&gt;</code>.</li>
+      </ul>
+      <h3>Semantic layout</h3>
+      <ul>
+        <li><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+        <li>Improves accessibility and SEO by conveying meaning.</li>
+      </ul>
+      <h3>Forms</h3>
+      <ul>
+        <li><code>&lt;form&gt;</code> with <code>action</code> and <code>method</code>.</li>
+        <li>Inputs: <code>text</code>, <code>email</code>, <code>number</code>, <code>password</code>, <code>checkbox</code>, <code>radio</code>, <code>range</code>, <code>date</code>, <code>file</code>, <code>textarea</code>, <code>select</code>.</li>
+        <li>Labels: <code>&lt;label for="id"&gt;</code> improves usability.</li>
+        <li>Use <code>required</code>, <code>min</code>, <code>max</code>, <code>pattern</code> for validation.</li>
+      </ul>
+      <div class="page-break"></div>
+    </section>
+
+    <section id="ch2">
+      <h2>Chapter 2: CSS styling</h2>
+      <p>CSS styles your HTML—colors, layout, spacing, and responsiveness.</p>
+      <h3>Selectors & cascade</h3>
+      <ul>
+        <li>Type, class (<code>.btn</code>), id (<code>#hero</code>), attribute, pseudo-classes (<code>:hover</code>).</li>
+        <li>Specificity and source order determine which rule wins.</li>
+      </ul>
+      <h3>The box model</h3>
+      <ul>
+        <li>Content → Padding → Border → Margin.</li>
+        <li>Use <code>box-sizing: border-box;</code> for predictable sizing.</li>
+      </ul>
+      <h3>Typography & color</h3>
+      <ul>
+        <li>Fonts, sizes (<code>rem</code>), line-height, contrast, accessible sizes.</li>
+        <li>Use variables and consistent scale.</li>
+      </ul>
+      <h3>Layout systems</h3>
+      <ul>
+        <li><strong>Flexbox:</strong> 1D alignment, nav bars, cards.</li>
+        <li><strong>Grid:</strong> 2D layouts, dashboards, galleries.</li>
+      </ul>
+      <h3>Responsive design</h3>
+      <ul>
+        <li>Fluid widths, media queries, mobile-first.</li>
+        <li>Test across devices and orientations.</li>
+      </ul>
+      <h3>Transitions & animation</h3>
+      <ul>
+        <li><code>transition</code> for hover/focus; <code>@keyframes</code> for motion.</li>
+        <li>Prefer subtle animations; respect reduced motion users.</li>
+      </ul>
+      <div class="page-break"></div>
+    </section>
+
+    <section id="ch3">
+      <h2>Chapter 3: JavaScript essentials</h2>
+      <p>JavaScript makes pages interactive and powers browser games.</p>
+      <h3>Core language</h3>
+      <ul>
+        <li>Variables (<code>let</code>, <code>const</code>), data types, operators.</li>
+        <li>Control flow: <code>if</code>/<code>else</code>, <code>switch</code>.</li>
+        <li>Loops: <code>for</code>, <code>while</code>, array methods.</li>
+        <li>Functions, scope, arrow functions, objects.</li>
+      </ul>
+      <h3>DOM & events</h3>
+      <ul>
+        <li>Selecting: <code>querySelector</code>, <code>getElementById</code>.</li>
+        <li>Updating: <code>textContent</code>, <code>classList</code>, styles.</li>
+        <li>Events: <code>addEventListener</code> for clicks, keys, mouse, touch.</li>
+        <li>Timers: <code>setTimeout</code>, <code>setInterval</code>.</li>
+      </ul>
+      <h3>Data & storage</h3>
+      <ul>
+        <li>JSON, <code>localStorage</code> for saving settings or scores.</li>
+      </ul>
+      <div class="page-break"></div>
+    </section>
+
+    <section id="ch4">
+      <h2>Chapter 4: Canvas and game loops</h2>
+      <p>Canvas provides a pixel-based drawing surface controlled with JavaScript.</p>
+      <h3>Getting started</h3>
+      <ul>
+        <li>Create a canvas: <code>&lt;canvas width="800" height="600"&gt;&lt;/canvas&gt;</code></li>
+        <li>Get context: <code>const ctx = canvas.getContext('2d')</code></li>
+      </ul>
+      <h3>Drawing basics</h3>
+      <ul>
+        <li>Rectangles: <code>fillRect</code>, <code>strokeRect</code>.</li>
+        <li>Paths: <code>beginPath</code>, <code>moveTo</code>, <code>lineTo</code>, <code>arc</code>, <code>fill</code>, <code>stroke</code>.</li>
+        <li>Images & text: <code>drawImage</code>, <code>fillText</code>.</li>
+      </ul>
+      <h3>Animation loop</h3>
+      <ul>
+        <li>Clear → Update state → Draw → <code>requestAnimationFrame(loop)</code>.</li>
+        <li>Use delta time for consistent movement.</li>
+      </ul>
+      <h3>Input</h3>
+      <ul>
+        <li>Keyboard: track pressed keys in event handlers.</li>
+        <li>Mouse/touch: positions, clicks, taps, swipes.</li>
+      </ul>
+      <div class="page-break"></div>
+    </section>
+
+    <section id="ch5">
+      <h2>Chapter 5: Game mechanics</h2>
+      <div class="two-col">
+        <div>
+          <h3>Movement & physics</h3>
+          <ul>
+            <li>Position, velocity, acceleration.</li>
+            <li>Gravity, friction, jump arcs for platformers.</li>
+          </ul>
+          <h3>Collisions</h3>
+          <ul>
+            <li>AABB (rectangle) overlap checks.</li>
+            <li>Circle-circle distance checks.</li>
+            <li>Tilemap collisions for grid-based games.</li>
+          </ul>
+          <h3>State & UI</h3>
+          <ul>
+            <li>States: menu, playing, paused, game over.</li>
+            <li>HUD: health, score, timer, level.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Content & feedback</h3>
+          <ul>
+            <li>Levels, waves, enemy patterns, collectibles.</li>
+            <li>Juice: effects, screenshake, sound, polish.</li>
+          </ul>
+          <h3>Data & saving</h3>
+          <ul>
+            <li>Save scores and settings in <code>localStorage</code>.</li>
+            <li>Config files (JSON) for levels and balancing.</li>
+          </ul>
+          <h3>Testing & performance</h3>
+          <ul>
+            <li>Hitboxes vs visuals; debug overlays.</li>
+            <li>Draw calls, object pooling, sprite atlases.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="page-break"></div>
+    </section>
+
+    <section id="ch6">
+      <h2>Chapter 6: Assets, polish, and deployment</h2>
+      <h3>Assets</h3>
+      <ul>
+        <li>Sprites (PNG), sprite sheets, tilemaps (JSON/TMX).</li>
+        <li>Audio formats: WAV (effects), OGG/MP3 (music).</li>
+        <li>Attribution and licenses for third-party assets.</li>
+      </ul>
+      <h3>Polish</h3>
+      <ul>
+        <li>Menus, settings (volume, controls), accessibility (color contrast, reduced motion).</li>
+        <li>Tutorial prompts and onboarding.</li>
+      </ul>
+      <h3>Share your game</h3>
+      <ul>
+        <li>Host with GitHub Pages; include a README with controls and screenshots.</li>
+        <li>Collect feedback; iterate with small, focused updates.</li>
+      </ul>
+    </section>
+
+    <section id="checklists">
+      <h2>Master checklists</h2>
+
+      <h3>HTML essentials</h3>
+      <div class="checklist">
+        <label><input type="checkbox" /> Understand HTML document structure and semantic tags</label>
+        <label><input type="checkbox" /> Use headings, paragraphs, links, images, and lists correctly</label>
+        <label><input type="checkbox" /> Build accessible forms with labels and validation attributes</label>
+        <label><input type="checkbox" /> Organize pages with header, nav, main, section, article, footer</label>
+      </div>
+
+      <h3>CSS essentials</h3>
+      <div class="checklist">
+        <label><input type="checkbox" /> Apply selectors and manage specificity</label>
+        <label><input type="checkbox" /> Master the box model and spacing</label>
+        <label><input type="checkbox" /> Build layouts with Flexbox and Grid</label>
+        <label><input type="checkbox" /> Create responsive designs with media queries</label>
+        <label><input type="checkbox" /> Add transitions and keyframe animations</label>
+      </div>
+
+      <h3>JavaScript essentials</h3>
+      <div class="checklist">
+        <label><input type="checkbox" /> Variables, functions, conditionals, and loops</label>
+        <label><input type="checkbox" /> DOM selection and manipulation</label>
+        <label><input type="checkbox" /> Event handling and timers</label>
+        <label><input type="checkbox" /> Store simple data with localStorage</label>
+      </div>
+
+      <h3>Game development essentials</h3>
+      <div class="checklist">
+        <label><input type="checkbox" /> Draw and animate on canvas</label>
+        <label><input type="checkbox" /> Implement a clean game loop</label>
+        <label><input type="checkbox" /> Handle keyboard and mouse input</label>
+        <label><input type="checkbox" /> Detect collisions and manage game states</label>
+        <label><input type="checkbox" /> Add score, HUD, sound, and polish</label>
+      </div>
+      <div class="page-break"></div>
+    </section>
+
+    <section id="quiz" class="quiz">
+      <h2>MCQ quiz</h2>
+      <p class="note">Circle or tick the correct option. One correct answer per question.</p>
+
+      <div class="question">
+        <strong>1) Which tag best represents standalone content (e.g., a blog post) in HTML?</strong>
+        <ol class="options">
+          <li>&lt;section&gt;</li>
+          <li>&lt;div&gt;</li>
+          <li>&lt;article&gt;</li>
+          <li>&lt;main&gt;</li>
+        </ol>
+      </div>
+
+      <div class="question">
+        <strong>2) Which CSS rule ensures padding and border are included in an element’s width?</strong>
+        <ol class="options">
+          <li>display: inline-block;</li>
+          <li>box-sizing: border-box;</li>
+          <li>overflow: hidden;</li>
+          <li>object-fit: cover;</li>
+        </ol>
+      </div>
+
+      <div class="question">
+        <strong>3) What does <code>addEventListener('click', handler)</code> do?</strong>
+        <ol class="options">
+          <li>Creates a new DOM element</li>
+          <li>Waits for a click and then runs a function</li>
+          <li>Immediately runs a function once</li>
+          <li>Adds inline styles to an element</li>
+        </ol>
+      </div>
+
+      <div class="question">
+        <strong>4) In a canvas game loop, which order is most appropriate?</strong>
+        <ol class="options">
+          <li>Draw → Update → Clear → requestAnimationFrame</li>
+          <li>Update → Draw → Clear → requestAnimationFrame</li>
+          <li>Clear → Update → Draw → requestAnimationFrame</li>
+          <li>Update → requestAnimationFrame → Draw → Clear</li>
+        </ol>
+      </div>
+
+      <div class="question">
+        <strong>5) Which collision method suits axis-aligned rectangles?</strong>
+        <ol class="options">
+          <li>Ray casting</li>
+          <li>AABB overlap checks</li>
+          <li>SAT (Separating Axis Theorem) with rotation</li>
+          <li>Circle radius comparison</li>
+        </ol>
+      </div>
+
+      <div class="question">
+        <strong>6) What’s the main benefit of <code>requestAnimationFrame</code> over <code>setInterval</code> for games?</strong>
+        <ol class="options">
+          <li>It runs faster than the CPU</li>
+          <li>It syncs with the display’s refresh rate</li>
+          <li>It draws 120 FPS always</li>
+          <li>It prevents memory leaks automatically</li>
+        </ol>
+      </div>
+
+      <div class="question">
+        <strong>7) Which element is most appropriate for the page’s primary content?</strong>
+        <ol class="options">
+          <li>&lt;main&gt;</li>
+          <li>&lt;header&gt;</li>
+          <li>&lt;aside&gt;</li>
+          <li>&lt;footer&gt;</li>
+        </ol>
+      </div>
+
+      <div class="question">
+        <strong>8) In responsive design, “mobile-first” typically means:</strong>
+        <ol class="options">
+          <li>Use only pixels for sizes</li>
+          <li>Design desktop, then shrink</li>
+          <li>Start with small screens and add larger breakpoints</li>
+          <li>Disable media queries</li>
+        </ol>
+      </div>
+
+      <div class="question">
+        <strong>9) Which is the correct order to detect a circle-circle collision?</strong>
+        <ol class="options">
+          <li>Compare perimeters</li>
+          <li>Compare distances between centers to sum of radii</li>
+          <li>Check bounding boxes only</li>
+          <li>Use triangle inequality</li>
+        </ol>
+      </div>
+
+      <div class="question">
+        <strong>10) What should a HUD typically include?</strong>
+        <ol class="options">
+          <li>Browser console logs</li>
+          <li>Game score, health, and timer</li>
+          <li>HTML comments</li>
+          <li>All of the above</li>
+        </ol>
+      </div>
+      <div class="page-break"></div>
+    </section>
+
+    <section id="answers">
+      <h2>Answer key</h2>
+      <div class="answer-key">
+        <p><strong>1)</strong> &lt;article&gt; • <strong>2)</strong> box-sizing: border-box; • <strong>3)</strong> Waits for a click and then runs a function • <strong>4)</strong> Clear → Update → Draw → requestAnimationFrame • <strong>5)</strong> AABB overlap checks • <strong>6)</strong> It syncs with the display’s refresh rate • <strong>7)</strong> &lt;main&gt; • <strong>8)</strong> Start with small screens and add larger breakpoints • <strong>9)</strong> Compare distances between centers to sum of radii • <strong>10)</strong> Game score, health, and timer</p>
+      </div>
+      <p class="note">Tip: When printing, ensure “Background graphics” is enabled for best visual quality.</p>
+    </section>
+  </div>
+</body>
+</html>
+```
